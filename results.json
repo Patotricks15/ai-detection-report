@@ -1,0 +1,169 @@
+{
+ "_note": "Numbers copied from the executed notebooks of each repository (see 'source'). AUC values are out-of-sample unless marked 'rules' (no training) or 'single property'.",
+ "image": {
+  "source": "https://github.com/Patotricks15/ai-image-detector/blob/main/ai_image_detector_experiment.ipynb",
+  "data": "Wikimedia Commons: 50 camera photos vs 50 AI images (SD, DALL-E 2/3, Midjourney, Bing, Copilot)",
+  "rules": 0.589,
+  "rules_pixel_only": 0.338,
+  "calibrated_explainable": 0.746,
+  "calibrated_explainable_diffusion_only": 0.675,
+  "with_metadata_or_shortcuts": 0.974,
+  "robustness_label": "social-network simulation (resize 1024 px, JPEG q85, no EXIF)",
+  "robust_cv": 0.598,
+  "train_clean_test_robust": 0.343,
+  "best_single_shortcut": {
+   "name": "EXIF camera/AI tags",
+   "auc": 0.94
+  },
+  "ms_per_item_batch": 158,
+  "peak_mib": 104
+ },
+ "speech": {
+  "source": "https://github.com/Patotricks15/ai-speech-detector/blob/main/ai_speech_detector_experiment.ipynb",
+  "data": "WaveFake (50 LJSpeech utterances x real + 7 vocoders) and ASVspoof 2019 LA eval (156 bona fide + 13 attacks x 12)",
+  "rules": {
+   "wavefake": 0.448,
+   "asvspoof": 0.422
+  },
+  "calibrated_explainable": {
+   "wavefake": 0.743,
+   "asvspoof": 0.732
+  },
+  "learned_baseline": {
+   "name": "LFCC",
+   "wavefake": 0.972,
+   "asvspoof": 0.712
+  },
+  "baseline_plus_explainable": {
+   "wavefake": 0.976,
+   "asvspoof": 0.799
+  },
+  "with_metadata_or_shortcuts": {
+   "wavefake": 0.997,
+   "asvspoof": 0.889
+  },
+  "cross_dataset": {
+   "explainable_wf_to_asv": 0.508,
+   "explainable_asv_to_wf": 0.523,
+   "lfcc_wf_to_asv": 0.606,
+   "lfcc_asv_to_wf": 0.792
+  },
+  "robustness_label": "WhatsApp-like voice note (16 kHz Opus ~22 kbps)",
+  "train_clean_test_robust": {
+   "explainable": {
+    "wavefake": 0.726,
+    "asvspoof": 0.62
+   },
+   "lfcc": {
+    "wavefake": 0.761,
+    "asvspoof": 0.713
+   },
+   "combined": {
+    "wavefake": 0.818,
+    "asvspoof": 0.768
+   }
+  },
+  "shortcuts": {
+   "LENGTH_QUANT (WaveFake)": {
+    "clean": 1.0,
+    "after_codec": 0.5
+   },
+   "EDGE_SILENCE (ASVspoof)": {
+    "clean": 0.879,
+    "after_codec": 0.876
+   }
+  },
+  "ms_per_item_batch": 23,
+  "peak_mib": 26
+ },
+ "music": {
+  "source": "https://github.com/Patotricks15/ai-music-detector/blob/main/ai_music_detector_experiment.ipynb",
+  "data": "SONICS (Suno chirp-v2/v3/v3.5, Udio-30s/120s; 20 each) vs 99 Creative Commons FMA songs",
+  "single_container_property_as_distributed": 1.0,
+  "rules": 0.522,
+  "calibrated_explainable": 0.85,
+  "learned_baseline": {
+   "name": "LFCC",
+   "auc": 0.946
+  },
+  "baseline_plus_explainable": 0.957,
+  "with_metadata_or_shortcuts": 0.901,
+  "leave_one_generator_out": {
+   "explainable": 0.843,
+   "lfcc": 0.929,
+   "combined": 0.945
+  },
+  "robustness_label": "Opus ~24 kbps re-encoding",
+  "train_clean_test_robust": {
+   "explainable": 0.819,
+   "lfcc": 0.822,
+   "combined": 0.868
+  },
+  "ms_per_item_batch": 100,
+  "peak_mib": 184
+ },
+ "text": {
+  "source": "https://github.com/Patotricks15/ai-text-detector/blob/main/ai_text_detector_experiment.ipynb",
+  "data": "RAID: 165 sampling generations from 11 generators x 3 domains, each paired with its human source (163); 484 attacked texts (11 attacks x 44)",
+  "rules": 0.867,
+  "calibrated_explainable": 0.879,
+  "calibrated_lm_only": 0.883,
+  "zero_shot_best": {
+   "name": "Binoculars (Qwen2.5-0.5B pair, no training)",
+   "auc": 0.877
+  },
+  "zero_shot": {
+   "binoculars": 0.877,
+   "fast_detectgpt": 0.858,
+   "log_rank": 0.836,
+   "log_likelihood": 0.831
+  },
+  "with_metadata_or_shortcuts": 0.884,
+  "length_alone": 0.598,
+  "leave_one_generator_out": {
+   "explainable": 0.874,
+   "lm_only": 0.882,
+   "binoculars": 0.877
+  },
+  "worst_attack": {
+   "name": "zero_width_space",
+   "auc": 0.587,
+   "after_normalise": 0.948
+  },
+  "homoglyph": {
+   "auc": 0.713,
+   "after_normalise": 0.851
+  },
+  "paraphrase_attack": 0.833,
+  "watermark": {
+   "tpr_clean": {
+    "kgw": 0.979,
+    "unigram": 0.958
+   },
+   "fpr_human": 0.0,
+   "tpr_paraphrase": {
+    "kgw": 0.104,
+    "unigram": 0.083
+   },
+   "tpr_homoglyph": {
+    "kgw": 0.146,
+    "unigram": 0.271
+   },
+   "tpr_dilution10_global": {
+    "kgw": 0.0,
+    "unigram": 0.0
+   },
+   "tpr_dilution10_windowed": {
+    "kgw": 0.979,
+    "unigram": 0.812
+   },
+   "ppl": {
+    "none": 13.25,
+    "kgw": 17.43,
+    "unigram": 14.52
+   }
+  },
+  "ms_lm_per_text": "1000-5000",
+  "ms_signals_per_text": 3
+ }
+}
