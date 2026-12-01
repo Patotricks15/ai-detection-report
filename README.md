@@ -15,6 +15,8 @@ This repository consolidates four open-source detectors that share one design an
 
 ![Cross-modal summary](figures/cross_modal_auc.png)
 
+The same method (explainable NumPy statistics, a blind/shortcut baseline and a control) is applied to a different question in [llm-contamination-audit](https://github.com/Patotricks15/llm-contamination-audit): *was this benchmark in an LLM's training data?*
+
 ## Key findings
 
 1. **Artefact thresholds do not transfer.** Rule-based verdicts are at chance in images, speech and music (AUC 0.34–0.59). Text is the exception (0.87): a reference LM measures something generator-agnostic.
